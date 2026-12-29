@@ -109,8 +109,8 @@ export function toIcs(event, uid = crypto.randomUUID(), now = new Date()) {
   const utc = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
   const day = (d) => toDateString(d).replace(/-/g, '');
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Inbox Lens//EN', 'BEGIN:VEVENT',
-    `UID:${uid}@inbox-lens`, `DTSTAMP:${utc(now)}`,
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MailMind//EN', 'BEGIN:VEVENT',
+    `UID:${uid}@mailmind`, `DTSTAMP:${utc(now)}`,
     allDay ? `DTSTART;VALUE=DATE:${day(start)}` : `DTSTART:${utc(start)}`,
     allDay ? `DTEND;VALUE=DATE:${day(end)}` : `DTEND:${utc(end)}`,
     `SUMMARY:${escapeIcs(event.title || 'Meeting')}`,

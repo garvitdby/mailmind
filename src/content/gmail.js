@@ -174,7 +174,7 @@
     return { ok: true };
   }
 
-  globalThis.__inboxLens = { readThread, insertDraft };
+  globalThis.__mailMind = { readThread, insertDraft };
 
   if (globalThis.chrome?.runtime?.onMessage) {
     chrome.runtime.onMessage.addListener((msg, _sender, reply) => {

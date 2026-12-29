@@ -70,7 +70,7 @@ function clearResults() {
 }
 
 function showThread(message) {
-  $('subject').textContent = thread ? thread.subject || '(no subject)' : 'Inbox Lens';
+  $('subject').textContent = thread ? thread.subject || '(no subject)' : 'MailMind';
   if (thread) {
     const n = thread.messages.length;
     message = `Read ${n} ${n === 1 ? 'message' : 'messages'}.`;
@@ -91,7 +91,7 @@ async function load({ force = false } = {}) {
       if (result.status === 'ok') next = result;
       if (result.status === 'unreadable') message = 'An email is open, but it could not be read. Expand a message and press Re-read. If that fails, Gmail may have changed its layout.';
     } catch {
-      message = 'Reload the Gmail tab once so Inbox Lens can read it.';
+      message = 'Reload the Gmail tab once so MailMind can read it.';
     }
   }
   const changed = next?.url !== thread?.url || next?.subject !== thread?.subject || tab?.id !== tabId;

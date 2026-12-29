@@ -106,7 +106,9 @@ export async function translate(text, target, settings, signal, onProgress) {
   if (source.split('-')[0] === target) throw new Error(`This email already looks like ${LANGUAGES[target]}.`);
   const pair = { sourceLanguage: source, targetLanguage: target };
   if ((await Translator.availability(pair)) === 'unavailable') throw new Error(`Your browser cannot translate "${source}" into ${LANGUAGES[target]} on this device.`);
-  const translator = await Translator.create({ ...pair, signal, monitor: progress(onProgress) });
+  const translator = await Translator.create({ ...pair, signal, monitor: progress(onProgress) }).catch(() => {
+    throw new Error('Your browser could not load its translator. Try again later, or use your own Gemini key.');
+  });
   try {
     const lines = [];
     for (const line of text.split('\n')) lines.push(line.trim() ? await translator.translate(line, { signal }) : '');

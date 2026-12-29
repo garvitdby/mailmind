@@ -151,7 +151,7 @@ async function showEngine() {
     'needs-key': 'Add your Gemini API key in Settings to use AI.',
     downloadable: 'Download the free AI model once to use AI features. It is several GB, so use an unmetered connection.',
     downloading: 'Your browser is downloading the AI model.',
-    unavailable: 'This browser or device has no on-device AI model. The safety check, Quick find and Translate do not need it. For the other tools, add your own Gemini key in Settings.',
+    unavailable: 'This browser or device has no on-device AI model. The safety check and Quick find do not need one. For the other tools, add your own Gemini key in Settings.',
   }[state];
   $('notice').hidden = ready;
   $('notice-text').textContent = text || '';

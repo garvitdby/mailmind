@@ -28,6 +28,8 @@ A private assistant for the Gmail thread you have open. It runs inside Chrome, w
 
 There is nothing to build. Extensions installed this way do not update themselves.
 
+**Microsoft Edge:** the same steps work at `edge://extensions`. Edge 159 has no on-device model for extensions, so the AI features there need your own Gemini key. The safety check and Quick find work without one.
+
 ## AI options
 
 **On-device (default).** Uses the Gemini Nano model built into Chrome. Email text stays on your computer. It needs:

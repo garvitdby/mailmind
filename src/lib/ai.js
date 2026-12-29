@@ -1,4 +1,4 @@
-// One interface over Chrome's on-device model and, only if the user chose it, Gemini.
+// One interface over the browser's on-device model and, only if the user chose it, Gemini.
 import { DEVICE_LANGUAGES, GEMINI_ORIGIN, LANGUAGES } from './settings.js';
 
 const deviceOptions = (settings) => {
@@ -22,7 +22,7 @@ export async function engineState(settings) {
 
 const progress = (onProgress) => (m) => m.addEventListener('downloadprogress', (e) => onProgress?.(e.loaded));
 
-// Must be called from a click: Chrome requires one before downloading.
+// Must be called from a click: the browser requires one before downloading.
 export async function downloadModel(settings, onProgress) {
   const session = await LanguageModel.create({ ...deviceOptions(settings), monitor: progress(onProgress) });
   session.destroy();
@@ -97,7 +97,7 @@ export async function translate(text, target, settings, signal, onProgress) {
     };
     return String((await ask(request, settings, signal)).data.translation || '');
   }
-  if (!('Translator' in globalThis && 'LanguageDetector' in globalThis)) throw new Error('This browser has no on-device translator. Use desktop Chrome 138 or newer.');
+  if (!('Translator' in globalThis && 'LanguageDetector' in globalThis)) throw new Error('This browser has no on-device translator. Update your browser and try again.');
   const detector = await LanguageDetector.create({ signal });
   const [best] = await detector.detect(text);
   detector.destroy();
@@ -105,8 +105,10 @@ export async function translate(text, target, settings, signal, onProgress) {
   if (!source || source === 'und') throw new Error('Could not tell which language this email is in.');
   if (source.split('-')[0] === target) throw new Error(`This email already looks like ${LANGUAGES[target]}.`);
   const pair = { sourceLanguage: source, targetLanguage: target };
-  if ((await Translator.availability(pair)) === 'unavailable') throw new Error(`Chrome cannot translate "${source}" into ${LANGUAGES[target]} on this device.`);
-  const translator = await Translator.create({ ...pair, signal, monitor: progress(onProgress) });
+  if ((await Translator.availability(pair)) === 'unavailable') throw new Error(`Your browser cannot translate "${source}" into ${LANGUAGES[target]} on this device.`);
+  const translator = await Translator.create({ ...pair, signal, monitor: progress(onProgress) }).catch(() => {
+    throw new Error('Your browser could not load its translator. Try again later, or use your own Gemini key.');
+  });
   try {
     const lines = [];
     for (const line of text.split('\n')) lines.push(line.trim() ? await translator.translate(line, { signal }) : '');

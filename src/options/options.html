@@ -15,11 +15,13 @@
       <fieldset>
         <legend>AI engine</legend>
         <label><input type="radio" name="engine" value="device"> On-device (private, free)</label>
+        <p id="no-model" class="muted" hidden>This browser has no on-device AI model yet. The safety check and Quick find still work without a key.</p>
         <label><input type="radio" name="engine" value="gemini"> My own Gemini API key</label>
         <div id="gemini" hidden>
           <p class="notice">Each time you use an AI feature, the open email thread is sent to Google. On the free tier, Google may use it to improve its products. Avoid this for confidential mail.</p>
           <label>API key <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
-          <p class="muted">Create a free key at aistudio.google.com. It is stored unencrypted in this Chrome profile. Keep billing off in that Google project so you are never charged.</p>
+          <p class="muted">Create a free key at aistudio.google.com. It is stored unencrypted in this browser profile. Keep billing off in that Google project so you are never charged.</p>
+          <label><input id="consent" type="checkbox"> I agree to send email text to Google when I use an AI feature</label>
           <label>Model <input id="model" type="text" spellcheck="false"></label>
         </div>
       </fieldset>

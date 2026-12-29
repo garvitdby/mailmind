@@ -13,7 +13,7 @@ function gmail(content) {
   const dom = new JSDOM(`<title>Plan - me@example.com - Gmail</title><div role="main"><h2 class="hP">Plan</h2>${content}</div>`,
     { url: 'https://mail.google.com/mail/u/0/#inbox/abc', runScripts: 'outside-only' });
   dom.window.eval(script);
-  return { api: dom.window.__inboxLens, document: dom.window.document };
+  return { api: dom.window.__mailMind, document: dom.window.document };
 }
 const first = (content) => gmail(content).api.readThread().messages[0];
 
@@ -56,7 +56,7 @@ test('reports when no thread or no readable message is open', () => {
   assert.equal(gmail('').api.readThread().status, 'unreadable');
   const dom = new JSDOM('<div role="main"></div>', { url: 'https://mail.google.com/', runScripts: 'outside-only' });
   dom.window.eval(script);
-  assert.equal(dom.window.__inboxLens.readThread().status, 'no-thread');
+  assert.equal(dom.window.__mailMind.readThread().status, 'no-thread');
 });
 
 test('inserts a draft above existing text, as plain text', async () => {

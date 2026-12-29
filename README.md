@@ -1,4 +1,4 @@
-# Inbox Lens
+# MailMind
 
 A private assistant for the Gmail thread you have open. It runs inside Chrome, with no server, no account, no tracking and no running cost.
 
@@ -18,7 +18,7 @@ A private assistant for the Gmail thread you have open. It runs inside Chrome, w
 1. Download the ZIP from Releases and unzip it, or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Press **Load unpacked** and choose the folder that contains `manifest.json`.
-4. Reload Gmail, open an email, and click the Inbox Lens icon.
+4. Reload Gmail, open an email, and click the MailMind icon.
 
 There is nothing to build. Extensions installed this way do not update themselves.
 

@@ -1,6 +1,6 @@
 # Privacy
 
-Inbox Lens has no server, analytics or tracking. The developers receive nothing.
+MailMind has no server, analytics or tracking. The developers receive nothing.
 
 **What it reads:** the Gmail thread you have open, when the panel is open. It does not read the rest of your mailbox.
 

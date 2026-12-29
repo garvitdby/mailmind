@@ -1,5 +1,5 @@
 {
-  "name": "inbox-lens",
+  "name": "mailmind",
   "version": "0.1.0",
   "private": true,
   "description": "Private, on-device Gmail assistant (Chrome extension)",

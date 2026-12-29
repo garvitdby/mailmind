@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Inbox Lens",
+  "name": "MailMind",
   "version": "0.1.0",
   "description": "Private, on-device assistant for the Gmail thread you have open: summaries, replies, promises, phishing and AI-injection checks.",
   "minimum_chrome_version": "138",
@@ -13,7 +13,7 @@
   ],
   "side_panel": { "default_path": "src/panel/panel.html" },
   "options_ui": { "page": "src/options/options.html", "open_in_tab": true },
-  "action": { "default_title": "Open Inbox Lens" },
+  "action": { "default_title": "Open MailMind" },
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"

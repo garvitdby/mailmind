@@ -1,8 +1,8 @@
 {
   "name": "mailmind",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Private, on-device Gmail assistant (Chrome extension)",
+  "description": "Private Gmail assistant (browser extension)",
   "license": "MIT",
   "type": "module",
   "engines": {

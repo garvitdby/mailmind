@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "MailMind",
-  "version": "0.1.0",
-  "description": "Private, on-device assistant for the Gmail thread you have open: summaries, replies, promises, phishing and AI-injection checks.",
+  "version": "0.1.1",
+  "description": "Checks the Gmail thread you have open for scams and hidden AI instructions, and helps with replies, promises and events.",
   "minimum_chrome_version": "138",
   "permissions": ["sidePanel", "storage", "alarms", "notifications"],
   "host_permissions": ["https://mail.google.com/*"],

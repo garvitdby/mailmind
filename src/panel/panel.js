@@ -150,8 +150,8 @@ async function showEngine() {
   const text = {
     'needs-key': 'Add your Gemini API key in Settings to use AI.',
     downloadable: 'Download the free AI model once to use AI features. It is several GB, so use an unmetered connection.',
-    downloading: 'Chrome is downloading the AI model.',
-    unavailable: 'This device cannot run Chrome\'s on-device AI. The safety check and Quick find still work. You can add your own Gemini key in Settings.',
+    downloading: 'Your browser is downloading the AI model.',
+    unavailable: 'This browser or device has no on-device AI model. The safety check, Quick find and Translate do not need it. For the other tools, add your own Gemini key in Settings.',
   }[state];
   $('notice').hidden = ready;
   $('notice-text').textContent = text || '';

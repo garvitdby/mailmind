@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Inbox Lens settings</title>
+  <link rel="stylesheet" href="../panel/panel.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Inbox Lens settings</h1>
+    <form id="form">
+      <fieldset>
+        <legend>AI engine</legend>
+        <label><input type="radio" name="engine" value="device"> On-device (private, free)</label>
+        <label><input type="radio" name="engine" value="gemini"> My own Gemini API key</label>
+        <div id="gemini" hidden>
+          <p class="notice">Each time you use an AI feature, the open email thread is sent to Google. On the free tier, Google may use it to improve its products. Avoid this for confidential mail.</p>
+          <label>API key <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+          <p class="muted">Create a free key at aistudio.google.com. It is stored unencrypted in this Chrome profile. Keep billing off in that Google project so you are never charged.</p>
+          <label>Model <input id="model" type="text" spellcheck="false"></label>
+        </div>
+      </fieldset>
+      <label>Language for summaries and replies <select id="language"></select></label>
+      <p class="muted">On-device AI can write English, Spanish, French, German and Japanese. For other choices it uses English.</p>
+      <label><input id="day-first" type="checkbox"> Read 05/04/2027 as 5 April (day first)</label>
+      <button class="primary" type="submit">Save</button>
+      <button id="erase" type="button">Remove key and access</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

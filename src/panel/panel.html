@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Inbox Lens</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <span id="engine" class="badge"></span>
+      <span class="spacer"></span>
+      <button id="refresh" class="quiet" type="button">Re-read</button>
+      <button id="settings" class="quiet" type="button">Settings</button>
+    </div>
+    <h1 id="subject">Inbox Lens</h1>
+    <p id="meta" class="muted"></p>
+    <div id="notice" class="notice" hidden>
+      <p id="notice-text"></p>
+      <button id="download" type="button" hidden>Download AI model</button>
+    </div>
+  </header>
+
+  <nav role="tablist" aria-label="Tools">
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" type="button">Overview</button>
+    <button role="tab" id="tab-reply" aria-controls="reply" aria-selected="false" tabindex="-1" type="button">Reply</button>
+    <button role="tab" id="tab-event" aria-controls="event" aria-selected="false" tabindex="-1" type="button">Event</button>
+    <button role="tab" id="tab-tasks" aria-controls="tasks" aria-selected="false" tabindex="-1" type="button">Promises</button>
+    <button role="tab" id="tab-ask" aria-controls="ask" aria-selected="false" tabindex="-1" type="button">Ask</button>
+  </nav>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <main>
+    <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <h2>Safety check</h2>
+      <div id="safety"></div>
+      <h2>Summary</h2>
+      <button id="summarize" class="primary" type="button" data-ai>Summarize thread</button>
+      <div id="summary" class="result" hidden></div>
+      <h2>Translate</h2>
+      <div class="row">
+        <label class="grow">Newest email into <select id="translate-to"></select></label>
+        <button id="translate" type="button" data-thread>Translate</button>
+      </div>
+      <div id="translation" class="result pre" hidden></div>
+    </section>
+
+    <section id="reply" role="tabpanel" aria-labelledby="tab-reply" hidden>
+      <label>Tone
+        <select id="tone">
+          <option value="friendly">Friendly</option>
+          <option value="professional">Professional</option>
+          <option value="brief">Brief</option>
+          <option value="polite but firm">Polite but firm</option>
+        </select>
+      </label>
+      <label>What do you want to say? (optional)
+        <textarea id="points" rows="2" placeholder="Yes to Friday, but after 4 PM"></textarea>
+      </label>
+      <button id="draft" class="primary" type="button" data-ai>Write draft</button>
+      <div id="draft-box" hidden>
+        <label>Draft
+          <textarea id="draft-text" rows="10"></textarea>
+        </label>
+        <button id="insert" type="button" data-thread>Insert into Gmail</button>
+        <p class="muted">Inbox Lens never sends email. Check the draft, then press Send yourself.</p>
+      </div>
+    </section>
+
+    <section id="event" role="tabpanel" aria-labelledby="tab-event" hidden>
+      <div class="row">
+        <button id="find-event" class="primary" type="button" data-ai>Find event with AI</button>
+        <button id="find-event-quick" type="button" data-thread>Quick find</button>
+      </div>
+      <form id="event-form">
+        <label>Title <input id="event-title" type="text"></label>
+        <div class="row">
+          <label class="grow">Date <input id="event-date" type="date" required></label>
+          <label class="grow">Time <input id="event-time" type="time"></label>
+        </div>
+        <label>Length in minutes <input id="event-minutes" type="number" min="5" max="1440" value="60"></label>
+        <label>Location or link <input id="event-location" type="text"></label>
+        <p class="muted">Leave the time empty for an all-day event. Check time zones yourself.</p>
+        <div class="row">
+          <button type="submit">Open in Google Calendar</button>
+          <button id="ics" type="button">Download .ics</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+      <button id="find-tasks" class="primary" type="button" data-ai>Find promises and to-dos</button>
+      <ul id="found-tasks" class="cards"></ul>
+      <h2>Saved</h2>
+      <p id="no-tasks" class="muted">Nothing saved yet. Items with a date remind you at 9 AM that day.</p>
+      <ul id="saved-tasks" class="cards"></ul>
+    </section>
+
+    <section id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+      <form id="ask-form">
+        <label>Question about this thread
+          <textarea id="question" rows="2" required placeholder="What did they decide about the budget?"></textarea>
+        </label>
+        <button class="primary" type="submit" data-ai>Ask</button>
+      </form>
+      <div id="answer" class="result" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

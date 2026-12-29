@@ -2,6 +2,12 @@
 
 A private assistant for the Gmail thread you have open. It runs inside Chrome, with no server, no account, no tracking and no running cost.
 
+| Safety check | Promise Tracker | Reply drafts |
+|---|---|---|
+| <img src="docs/safety.png" width="260" alt="Safety check listing hidden AI instructions, a lookalike sender, a misleading link and pressure wording"> | <img src="docs/promises.png" width="260" alt="Promises tab showing one promise you made and one made to you, each with a quote and reminder date"> | <img src="docs/reply.png" width="260" alt="Reply tab with a tone menu, a note and an editable draft"> |
+
+*Made-up emails with example AI answers.*
+
 | Feature | What it does | Needs AI |
 |---|---|---|
 | **AI Injection Shield** | Finds text hidden in an email to manipulate AI assistants, shows it to you, and keeps hidden text away from its own AI | No |
